@@ -1,0 +1,45 @@
+# Compiled files
+*.class
+target/
+out/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.settings/
+.project
+.classpath
+
+# Logs
+logs/
+*.log
+
+# Allure results
+allure-results/
+allure-report/
+allure-history/
+
+# Maven
+.mvn/
+.m2/
+
+# Testcontainers
+testcontainers.properties
+docker-java.properties
+
+# Docker
+*.pid
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.tmp
+*.dump
+*.dumpstream
