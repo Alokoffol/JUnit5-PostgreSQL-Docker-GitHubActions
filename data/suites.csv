@@ -1,0 +1,5 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"passed","Mon Apr 20 17:32:48 UTC 2026","Mon Apr 20 17:32:48 UTC 2026","255","","repository.UserRepositoryTest","","repository.UserRepositoryTest","testUpdateUser","testUpdateUser()",""
+"passed","Mon Apr 20 17:32:48 UTC 2026","Mon Apr 20 17:32:48 UTC 2026","33","","repository.UserRepositoryTest","","repository.UserRepositoryTest","testFindNonExistentUser","testFindNonExistentUser()",""
+"passed","Mon Apr 20 17:32:48 UTC 2026","Mon Apr 20 17:32:48 UTC 2026","20","","repository.UserRepositoryTest","","repository.UserRepositoryTest","testSaveAndFindByEmail","testSaveAndFindByEmail()",""
+"passed","Mon Apr 20 17:32:48 UTC 2026","Mon Apr 20 17:32:48 UTC 2026","24","","repository.UserRepositoryTest","","repository.UserRepositoryTest","testDeleteUser","testDeleteUser()",""
