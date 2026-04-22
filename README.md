@@ -27,12 +27,12 @@
 
 ```bash
 mvn clean test
+```
 
----
 
 ## Структура проекта
 
-```text
+```
 src/
 ├── main/java/com/example/
 │   ├── models/User.java
@@ -42,3 +42,4 @@ src/
 └── test/java/
     ├── base/DbBaseTest.java
     └── repository/UserRepositoryTest.java
+```
