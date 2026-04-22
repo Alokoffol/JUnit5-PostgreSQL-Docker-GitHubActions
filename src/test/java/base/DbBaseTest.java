@@ -1,8 +1,6 @@
 package base;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,51 +15,32 @@ public class DbBaseTest {
 
     private static final Logger log = LoggerFactory.getLogger(DbBaseTest.class);
 
-    // Объявляем контейнер как статическое поле
     protected static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15")
-            .withReuse(true); // withReuse(true): переиспользовать контейнер между запусками тестов
+            .withReuse(true);
 
     protected Connection connection;
 
-    // Статический блок: запускается один раз при загрузке класса
     static {
         postgres.start();
         log.info("PostgreSQL контейнер запущен: {}", postgres.getJdbcUrl());
     }
 
-    @BeforeAll
-    public static void setUpContainer() {
-        // Дополнительная логика перед всеми тестами, если нужна
-        // Контейнер уже запущен в static блоке выше
-    }
-
-    @AfterAll
-    public static void stopContainer() {
-        if (postgres != null && postgres.isRunning()) {
-            // Если используешь withReuse(true), stop() может не убивать контейнер полностью,
-            // а просто помечать его как остановленный для reuse.
-            // Для чистоты можно оставить, но с reuse это опционально.
-            postgres.stop();
-        }
-    }
-
     @BeforeEach
     public void setUp() throws SQLException {
-        // Получаем новое соединение для каждого теста
         connection = DriverManager.getConnection(
                 postgres.getJdbcUrl(),
                 postgres.getUsername(),
                 postgres.getPassword()
         );
-        connection.setAutoCommit(false); // Отключаем автокоммит, чтобы делать rollback после теста
-        createTable(); // Создаем таблицу перед каждым тестом
+        connection.setAutoCommit(false);
+        createTable();
     }
 
     @AfterEach
     public void tearDown() throws SQLException {
         if (connection != null) {
-            connection.rollback(); // Откатываем все изменения, сделанные в тесте
-            connection.close();    // Закрываем соединение
+            connection.rollback();
+            connection.close();
         }
     }
 

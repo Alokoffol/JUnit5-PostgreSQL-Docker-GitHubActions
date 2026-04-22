@@ -2,7 +2,6 @@ package com.example.repository;
 
 import com.example.models.User;
 import java.sql.*;
-import java.util.Optional;
 
 public class UserRepositoryImpl implements UserRepository {
 
@@ -27,20 +26,6 @@ public class UserRepositoryImpl implements UserRepository {
         return null;
     }
 
-    @Override
-    public Optional<User> findById(int id) {
-        String sql = "SELECT * FROM users WHERE id = ?";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setInt(1, id);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return Optional.of(mapRowToUser(rs));
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("Error finding user by id", e);
-        }
-        return Optional.empty();
-    }
 
     @Override
     public void save(User user) {
